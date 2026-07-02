@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Music, Calendar, Award, RotateCcw, TrendingUp, Target, Star, CheckCircle2, Trophy, Lightbulb, ChevronLeft, ChevronRight, CalendarDays } from 'lucide-react';
 import './App.css';
 import { weeklyPractice, weeklyTeachingTips } from './curriculumData';
+import { loadJSON, loadDate } from './utils';
 import InlineMetronome from './components/InlineMetronome';
 import CompactMetronome from './components/CompactMetronome';
 import PracticeTimer from './components/PracticeTimer';
@@ -12,27 +13,15 @@ import BreathingExercises from './components/BreathingExercises';
 
 const FluteChecklistApp = () => {
   // Initialize from localStorage or use defaults
-  const [startDate] = useState(() => {
-    const saved = localStorage.getItem('fluteApp_startDate');
-    return saved ? new Date(saved) : new Date();
-  });
+  const [startDate] = useState(() => loadDate('fluteApp_startDate') || new Date());
 
-  const [checkedItems, setCheckedItems] = useState(() => {
-    const saved = localStorage.getItem('fluteApp_checkedItems');
-    return saved ? JSON.parse(saved) : {};
-  });
+  const [checkedItems, setCheckedItems] = useState(() => loadJSON('fluteApp_checkedItems', {}));
 
   const [sessionCompleted, setSessionCompleted] = useState(false);
 
-  const [practiceNotes, setPracticeNotes] = useState(() => {
-    const saved = localStorage.getItem('fluteApp_practiceNotes');
-    return saved ? JSON.parse(saved) : {};
-  });
+  const [practiceNotes, setPracticeNotes] = useState(() => loadJSON('fluteApp_practiceNotes', {}));
 
-  const [tempoSettings, setTempoSettings] = useState(() => {
-    const saved = localStorage.getItem('fluteApp_tempoSettings');
-    return saved ? JSON.parse(saved) : {};
-  });
+  const [tempoSettings, setTempoSettings] = useState(() => loadJSON('fluteApp_tempoSettings', {}));
 
   const [showTips, setShowTips] = useState(false);
   const [viewingWeek, setViewingWeek] = useState(null); // null means viewing current week

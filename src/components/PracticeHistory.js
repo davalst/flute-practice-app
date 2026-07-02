@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Calendar, ChevronLeft, ChevronRight, Search, Download, FileText, Music, ChevronDown, ChevronUp } from 'lucide-react';
+import { csvCell } from '../utils';
 
 const PracticeHistory = ({ checkedItems, practiceNotes, tempoSettings, startDate }) => {
   const [viewMode, setViewMode] = useState('month'); // 'month', 'all', 'search'
@@ -181,7 +182,14 @@ const PracticeHistory = ({ checkedItems, practiceNotes, tempoSettings, startDate
 
       exportData.practiceHistory.forEach(day => {
         day.exercises.forEach(exercise => {
-          csv += `"${day.date}","${exercise.name}","${exercise.completed}","${exercise.tempo || ''}","${exercise.time}","${exercise.notes.replace(/"/g, '""')}"\n`;
+          csv += [
+            csvCell(day.date),
+            csvCell(exercise.name),
+            csvCell(exercise.completed),
+            csvCell(exercise.tempo || ''),
+            csvCell(exercise.time),
+            csvCell(exercise.notes)
+          ].join(',') + '\n';
         });
       });
 

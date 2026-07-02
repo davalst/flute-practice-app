@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Trophy, Star, Award, Target, Zap, Heart, Flame, Medal, Crown, Sparkles } from 'lucide-react';
+import { loadJSON } from '../utils';
 
 const Achievements = ({ checkedItems, startDate, currentWeek }) => {
   const [unlockedAchievements, setUnlockedAchievements] = useState([]);
@@ -201,7 +202,7 @@ const Achievements = ({ checkedItems, startDate, currentWeek }) => {
   const checkAchievements = () => {
     const stats = calculateStats();
     const unlocked = [];
-    const savedAchievements = JSON.parse(localStorage.getItem('fluteApp_achievements') || '[]');
+    const savedAchievements = loadJSON('fluteApp_achievements', []);
 
     achievements.forEach(achievement => {
       if (achievement.requirement(stats)) {
